@@ -1,0 +1,20 @@
+# Node build artifacts
+node_modules
+.next
+
+# Version control
+.git
+.gitignore
+
+# Dev / editor
+*.md
+.env*
+.vscode
+.idea
+
+# Source HTML (not needed in image)
+portfolio.html
+
+# OS artifacts
+.DS_Store
+Thumbs.db

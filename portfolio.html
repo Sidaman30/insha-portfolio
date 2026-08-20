@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rincawani Sidabalok — Custom-Made Fashion Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #EDE6D6;
+      --paper-2: #E4D9C3;
+      --card: #F8F4EA;
+      --ink: #241C17;
+      --ink-soft: #5b5049;
+      --burgundy: #7A1F2B;
+      --burgundy-dark: #57121B;
+      --rose: #C48A93;
+      --sage: #6E7C56;
+      --gold: #AD8A3B;
+      --line: rgba(36, 28, 23, 0.22);
+      --shadow: 0 18px 40px -22px rgba(36, 28, 23, 0.35);
+      --radius: 2px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--burgundy);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    @media (max-width:640px) {
+      .wrap {
+        padding: 0 20px;
+      }
+    }
+
+    /* subtle pattern-paper texture: faint grid like dot-and-cross pattern paper */
+    .paper-texture {
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(36, 28, 23, 0.07) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* ---------- eyebrow / labels ---------- */
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--burgundy);
+      display: inline-block;
+    }
+
+    /* ---------- grainline icon (pattern-making symbol) ---------- */
+    .grainline {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* ---------- stitched divider ---------- */
+    .stitch-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .stitch-divider .line {
+      flex: 1;
+      height: 0;
+      border-top: 1.5px dashed var(--line);
+    }
+
+    /* ================= HEADER / NAV ================= */
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(237, 230, 214, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .brandmark {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 18px;
+      letter-spacing: 0.01em;
+    }
+
+    .brandmark small {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    nav.links {
+      display: flex;
+      gap: 28px;
+      font-size: 14px;
+    }
+
+    nav.links a {
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    nav.links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--burgundy);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+
+    nav.links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    @media (max-width:820px) {
+      nav.links {
+        display: none;
+      }
+    }
+
+    /* language toggle — styled like a sewn-in two-sided care label */
+    .lang-toggle {
+      display: flex;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      overflow: hidden;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+
+    .lang-toggle button {
+      background: transparent;
+      border: none;
+      padding: 7px 12px;
+      color: var(--ink);
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .lang-toggle button+button {
+      border-left: 1px solid var(--ink);
+    }
+
+    .lang-toggle button.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      padding: 64px 0 96px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    @media (max-width:900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6.4vw, 74px);
+      line-height: 0.98;
+      margin: 14px 0 18px;
+    }
+
+    .hero .role {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(17px, 2vw, 21px);
+      color: var(--burgundy-dark);
+      margin-bottom: 18px;
+    }
+
+    .hero .tagline {
+      max-width: 46ch;
+      color: var(--ink-soft);
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .hero .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--burgundy);
+      color: var(--card);
+      padding: 13px 22px;
+      text-decoration: none;
+      font-size: 13.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--burgundy);
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .btn:hover {
+      background: var(--burgundy-dark);
+      border-color: var(--burgundy-dark);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+
+    .btn-ghost:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .hero-photo {
+      position: relative;
+    }
+
+    .hero-photo .frame {
+      position: relative;
+      background: var(--card);
+      padding: 14px 14px 44px;
+      box-shadow: var(--shadow);
+      transform: rotate(1.4deg);
+    }
+
+    .hero-photo .frame img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .hero-photo .cap {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .hero-photo .tape {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 90px;
+      height: 26px;
+      background: rgba(180, 144, 63, 0.35);
+      border: 1px solid rgba(173, 138, 59, 0.5);
+    }
+
+    /* ================= SECTION HEADERS ================= */
+    section {
+      padding: 88px 0;
+    }
+
+    section+section {
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      margin-bottom: 44px;
+      max-width: 640px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      margin: 12px 0 14px;
+    }
+
+    .section-head .sub {
+      color: var(--ink-soft);
+      font-size: 15.5px;
+    }
+
+    /* ================= ABOUT ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 60px;
+    }
+
+    @media (max-width:860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-bio p {
+      margin-bottom: 16px;
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .about-bio p:last-child {
+      margin-bottom: 0;
+    }
+
+    .spec-sheet {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 28px 28px 8px;
+    }
+
+    .spec-sheet .spec-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 18px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-top: 1px dashed var(--line);
+      font-size: 14px;
+    }
+
+    .spec-row .k {
+      color: var(--ink-soft);
+    }
+
+    .spec-row .v {
+      text-align: right;
+      font-weight: 500;
+    }
+
+    /* ================= PORTFOLIO ================= */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    @media (max-width:760px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .piece {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      /* notched pattern-piece corners */
+      clip-path: polygon(0 14px, 14px 0,
+          calc(100% - 14px) 0, 100% 14px,
+          100% calc(100% - 14px), calc(100% - 14px) 100%,
+          14px 100%, 0 calc(100% - 14px));
+    }
+
+    .piece-photos {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 2px;
+      background: var(--ink);
+      height: 280px;
+      overflow: hidden;
+    }
+
+    .piece-photos img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .piece-photos.n1 {
+      grid-auto-columns: 1fr;
+    }
+
+    .piece-body {
+      padding: 22px 24px 26px;
+    }
+
+    .piece-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .piece-num {
+      font-family: 'Space Mono', monospace;
+      color: var(--burgundy);
+      font-size: 13px;
+    }
+
+    .piece-year {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .piece-title {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .piece-desc {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.03em;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+    }
+
+    .tag.fabric {
+      border-color: var(--rose);
+      color: var(--burgundy-dark);
+    }
+
+    /* ================= EXPERIENCE / TIMELINE ================= */
+    .timeline {
+      position: relative;
+      padding-left: 34px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      bottom: 6px;
+      border-left: 1.5px dashed var(--burgundy);
+    }
+
+    .t-item {
+      position: relative;
+      padding-bottom: 44px;
+    }
+
+    .t-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .t-item::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 4px;
+      width: 11px;
+      height: 11px;
+      background: var(--card);
+      border: 1.5px solid var(--burgundy);
+      border-radius: 50%;
+    }
+
+    .t-period {
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .t-role {
+      font-size: 19px;
+      margin-bottom: 2px;
+    }
+
+    .t-org {
+      font-size: 14px;
+      color: var(--ink-soft);
+      font-style: italic;
+      font-family: 'Fraunces', serif;
+      margin-bottom: 12px;
+    }
+
+    .t-bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14.5px;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    .t-bullets li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    /* ================= EDUCATION ================= */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width:700px) {
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 26px;
+    }
+
+    .edu-period {
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .edu-degree {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .edu-org {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+
+    .edu-bullets li {
+      font-size: 14px;
+      color: var(--ink-soft);
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .edu-bullets li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ================= ACHIEVEMENTS ================= */
+    .ach-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width:700px) {
+      .ach-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ach-card {
+      border: 1px solid var(--line);
+      padding: 26px;
+      position: relative;
+    }
+
+    .ach-card .ach-icon {
+      margin-bottom: 14px;
+    }
+
+    .ach-year {
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .ach-text {
+      font-size: 15px;
+    }
+
+    /* ================= SKILLS ================= */
+    .skills-cats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 40px;
+    }
+
+    @media (max-width:700px) {
+      .skills-cats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-cat-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .skill-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-chip {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 8px 13px;
+      font-size: 13.5px;
+    }
+
+    /* ================= CONTACT / FOOTER ================= */
+    footer.site {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 72px 0 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 50px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(237, 230, 214, 0.18);
+    }
+
+    @media (max-width:760px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    footer.site h2 {
+      color: var(--paper);
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 16px;
+    }
+
+    footer.site .foot-blurb {
+      color: rgba(237, 230, 214, 0.75);
+      font-size: 15.5px;
+      max-width: 44ch;
+    }
+
+    .contact-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 16px;
+    }
+
+    .contact-list li {
+      padding: 12px 0;
+      border-top: 1px dashed rgba(237, 230, 214, 0.22);
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .contact-list li .k {
+      color: rgba(237, 230, 214, 0.55);
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+    }
+
+    .contact-list li a {
+      text-decoration: none;
+    }
+
+    .contact-list li a:hover {
+      text-decoration: underline;
+    }
+
+    .foot-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: rgba(237, 230, 214, 0.5);
+      letter-spacing: 0.03em;
+    }
+
+    /* reveal-on-scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site">
+    <div class="wrap nav-row">
+      <div class="brandmark">
+        Rincawani Sidabalok
+        <small data-i18n="nav.role">Fashion Designer &amp; Dressmaker</small>
+      </div>
+      <nav class="links">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="id">ID</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero paper-texture">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" data-i18n="hero.eyebrow">Custom-Made Atelier — Medan, Indonesia</div>
+        <h1>Rincawani<br>Sidabalok</h1>
+        <p class="role" data-i18n="hero.role">Fashion Designer &amp; Custom-Made Dressmaker</p>
+        <p class="tagline" data-i18n="hero.tagline">Made-to-measure bridal wear, kebaya and occasion pieces, cut and
+          fitted by hand for every client's own measurements.</p>
+        <div class="cta-row">
+          <a href="#portfolio" class="btn" data-i18n="hero.ctaPrimary">View the portfolio</a>
+          <a href="#contact" class="btn btn-ghost" data-i18n="hero.ctaSecondary">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="frame">
+          <div class="tape"></div>
+          <img id="hero-img" src="" alt="">
+          <div class="cap">
+            <span data-i18n="capLeft">Modern bridal gown</span>
+            <span>2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" data-i18n="about.eyebrow">About</div>
+        <h2 data-i18n="about.heading">Three years of made-to-measure work</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-bio reveal" id="about-bio"></div>
+        <div class="spec-sheet reveal">
+          <div class="spec-title" data-i18n="about.specTitle">Atelier notes</div>
+          <div id="spec-rows"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="paper-texture">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" data-i18n="portfolio.eyebrow">Portfolio</div>
+        <h2 data-i18n="portfolio.heading">Nine made-to-measure commissions</h2>
+        <p class="sub" data-i18n="portfolio.sub">Each piece below is cut, fitted and finished to the wearer's own
+          measurements — from first consultation to final stitch.</p>
+      </div>
+      <div class="portfolio-grid" id="portfolio-grid"></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" data-i18n="experience.eyebrow">Experience</div>
+        <h2 data-i18n="experience.heading">Where the work has taken place</h2>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <section id="education" class="paper-texture">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" data-i18n="education.eyebrow">Education</div>
+        <h2 data-i18n="education.heading">Training in pattern &amp; construction</h2>
+      </div>
+      <div class="edu-grid" id="edu-grid"></div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" data-i18n="achievements.eyebrow">Achievements</div>
+        <h2 data-i18n="achievements.heading">Shows &amp; showcases</h2>
+      </div>
+      <div class="ach-grid" id="ach-grid"></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" data-i18n="skills.eyebrow">Skills</div>
+        <h2 data-i18n="skills.heading">What goes into every piece</h2>
+      </div>
+      <div class="skills-cats" id="skills-cats"></div>
+    </div>
+  </section>
+
+  <footer class="site" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2 data-i18n="contact.heading">Let's talk about your piece</h2>
+          <p class="foot-blurb" data-i18n="contact.blurb">Graduation gowns, bridal wear, modified kebaya or
+            childrenswear — every commission starts with a conversation about the occasion and a set of measurements.
+          </p>
+        </div>
+        <div>
+          <div class="contact-label" data-i18n="contact.label">Contact</div>
+          <ul class="contact-list">
+            <li><span class="k" data-i18n="contact.phoneLabel">Phone</span><a href="tel:+6281269811362">+62
+                812-6981-1362</a></li>
+            <li><span class="k" data-i18n="contact.emailLabel">Email</span><a
+                href="mailto:rincairc@gmail.com">rincairc@gmail.com</a></li>
+            <li><span class="k" data-i18n="contact.locationLabel">Studio</span><span data-i18n="contact.location">Jln.
+                Sering, Gang Horas No. 11, Medan Tembung</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span data-i18n="contact.footNote">Made-to-measure, always.</span>
+        <span>&copy; 2026 Rincawani Sidabalok</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CONTENT = {
+      en: {
+        nav: { role: "Fashion Designer &amp; Dressmaker", about: "About", portfolio: "Portfolio", experience: "Experience", contact: "Contact" },
+        hero: {
+          eyebrow: "Custom-Made Atelier — Medan, Indonesia",
+          role: "Fashion Designer &amp; Custom-Made Dressmaker",
+          tagline: "Made-to-measure bridal wear, kebaya and occasion pieces, cut and fitted by hand for every client's own measurements.",
+          ctaPrimary: "View the portfolio",
+          ctaSecondary: "Get in touch",
+          capLeft: "Modern bridal gown"
+        },
+        about: {
+          eyebrow: "About",
+          heading: "Three years of made-to-measure work",
+          specTitle: "Atelier notes",
+          bio: [
+            "Fashion designer and custom-made dressmaker with 3+ years of experience creating made-to-measure garments for private clients — including graduation gowns, complete bridal wear, modified kebaya, and childrenswear.",
+            "Currently completing a degree in Fashion Design Education at Universitas Negeri Medan (2026), with skills in pattern-making, digital design (CAD Richpeace, IbisPaint X), and custom garment construction fitted to individual client measurements.",
+            "Comfortable working independently or as part of a team, disciplined, and detail-oriented in every stage of construction."
+          ],
+          specs: [
+            { k: "Experience", v: "3+ years" },
+            { k: "Based in", v: "Medan, Indonesia" },
+            { k: "Specialty", v: "Bridal & custom-made" },
+            { k: "Pattern tools", v: "CAD Richpeace" },
+            { k: "Digital design", v: "IbisPaint X" },
+            { k: "Education", v: "Fashion Design Ed., UNIMED — 2026" }
+          ]
+        },
+        portfolio: {
+          eyebrow: "Portfolio",
+          heading: "Nine made-to-measure commissions",
+          sub: "Each piece below is cut, fitted and finished to the wearer's own measurements — from first consultation to final stitch.",
+          items: [
+            { title: "Student Fashion Show — Casual & Party Wear", year: "2025", fabrics: ["Mixed fabrics"], technique: "Custom-made", desc: "Designed and sewn for the student fashion show at Universitas Negeri Medan, June 2025 — a casual look and an evening-wear look, both built with custom-made construction." },
+            { title: "Graduation Gown", year: "2022", fabrics: ["Brocade", "Tulle"], technique: "Custom-made", desc: "A graduation gown made for a client's convocation, custom-made to her exact body measurements in brocade and tulle." },
+            { title: "Complete Bridal Wear", year: "2024", fabrics: ["Beading", "Lace"], technique: "Custom-made", desc: "A full bridal ensemble — kebaya, a beaded shawl (selendang dironce), and an uncut wrap skirt (rok sarung) — finished with hand-applied beadwork, fitted to the bride's measurements." },
+            { title: "Beaded Kebaya & Batik Wrap Skirt", year: "2024", fabrics: ["Lace", "Batik"], technique: "Custom-made", desc: "A beaded lace kebaya top paired with a batik wrap skirt, made to measure for the wearer." },
+            { title: "Satin Occasion Dress", year: "2024", fabrics: ["Satin"], technique: "Custom-made", desc: "A satin dress built entirely to the wearer's own measurements, with a fitted bodice and draped puff sleeves." },
+            { title: "Modern Bridal Gown", year: "2025", fabrics: ["Satin", "Lace"], technique: "Custom-made", desc: "A coursework project for bridal-wear construction — a modern mermaid gown inspired by British bridal fashion, built from dress to bustier, entirely custom-made." },
+            { title: "Modified Kebaya with Bustier", year: "2026", fabrics: ["Beading", "Lace"], technique: "Custom-made", desc: "A modified kebaya finished with semi-beading, a matching bustier, and an uncut wrap skirt, fitted to the wearer's measurements." },
+            { title: "Childrenswear", year: "2024 – 2026", fabrics: ["Satin", "Lace"], technique: "Custom-made", desc: "Custom-made garments for young clients — a red satin dress and a blue lace-and-satin dress, both fitted to measure." },
+            { title: "Satin & Lace Dress", year: "2025", fabrics: ["Satin", "Lace"], technique: "Custom-made", desc: "A dress built from satin and lace, custom-made to the wearer's measurements." }
+          ]
+        },
+        experience: {
+          eyebrow: "Experience",
+          heading: "Where the work has taken place",
+          items: [
+            {
+              period: "2022 — Present", role: "Freelance Fashion Designer / Custom-Made Dressmaker", org: "Independent", bullets: [
+                "Creates made-to-measure garments fitted to individual client measurements, including graduation gowns, complete bridal wear (kebaya, beaded shawl, wrap skirt), beaded modified kebaya, satin/lace dresses, and childrenswear",
+                "Works across a range of materials: brocade, tulle, lace, and satin",
+                "Adapts design and pattern to each client's specific requirements and body measurements, from initial consultation through to final fitting"
+              ]
+            },
+            {
+              period: "Feb 2025 — Nov 2025", role: "Researcher, Student Grant Program 2025", org: "Universitas Negeri Medan", bullets: [
+                "Researched the effectiveness of using CAD (Richpeace Digital) for garment pattern grading, in a study on the Fashion Design Education program at PKK FT UNIMED"
+              ]
+            },
+            {
+              period: "Sep 2025 — Nov 2025", role: "Teaching Practicum (PLP)", org: "SMK N 8 Medan", bullets: [
+                "Completed a school-environment teaching practicum as part of the education program curriculum"
+              ]
+            },
+            {
+              period: "Dec 2025 — Feb 2026", role: "Industry Field Placement", org: "Modiste (Dressmaking Studio)", bullets: [
+                "Completed an industry field placement in dressmaking, supporting custom-garment production"
+              ]
+            }
+          ]
+        },
+        education: {
+          eyebrow: "Education",
+          heading: "Training in pattern &amp; construction",
+          items: [
+            {
+              period: "2022 — 2026", degree: "Fashion Design Education", org: "Universitas Negeri Medan", bullets: [
+                "Coursework in fashion design, pattern-making, garment design, and sewing techniques",
+                "Proficient with CAD Richpeace for pattern-making and IbisPaint X for digital fashion design"
+              ]
+            },
+            { period: "2019 — 2021", degree: "Fashion Design", org: "SMK Negeri 1 Lima Puluh", bullets: [] }
+          ]
+        },
+        achievements: {
+          eyebrow: "Achievements",
+          heading: "Shows &amp; showcases",
+          items: [
+            { year: "June 2025", text: "Presented casual and evening wear designs at a student fashion show, Universitas Negeri Medan." },
+            { year: "2025", text: "Designed and constructed a modern bridal gown inspired by British bridal fashion, as a coursework project in bridal-wear construction." }
+          ]
+        },
+        skills: {
+          eyebrow: "Skills",
+          heading: "What goes into every piece",
+          categories: [
+            { name: "Technical", items: ["Pattern-Making", "Garment Design", "Custom-Made / Made-to-Measure Sewing", "Complete Bridal Wear Construction", "Beading & Embroidery", "Modified Kebaya", "Childrenswear", "CAD Richpeace", "IbisPaint X"] },
+            { name: "Administrative", items: ["Document Management", "Time Management", "Operational Coordination"] },
+            { name: "Communication & Teamwork", items: ["Professional Communication", "Teamwork", "Problem-Solving"] },
+            { name: "Personal", items: ["Disciplined", "Detail-Oriented", "Honest", "Adaptable", "Fast Learner"] }
+          ]
+        },
+        contact: {
+          heading: "Let's talk about your piece",
+          blurb: "Graduation gowns, bridal wear, modified kebaya or childrenswear — every commission starts with a conversation about the occasion and a set of measurements.",
+          label: "Contact",
+          phoneLabel: "Phone", emailLabel: "Email", locationLabel: "Studio",
+          location: "Jln. Sering, Gang Horas No. 11, Medan Tembung",
+          footNote: "Made-to-measure, always."
+        }
+      },
+      id: {
+        nav: { role: "Perancang Busana &amp; Penjahit", about: "Tentang", portfolio: "Portofolio", experience: "Pengalaman", contact: "Kontak" },
+        hero: {
+          eyebrow: "Atelier Custom-Made — Medan, Indonesia",
+          role: "Perancang Busana &amp; Penjahit Custom-Made",
+          tagline: "Busana pengantin, kebaya, dan busana pesta yang dijahit sesuai ukuran tubuh setiap pelanggan, dari konsultasi awal hingga hasil akhir.",
+          ctaPrimary: "Lihat portofolio",
+          ctaSecondary: "Hubungi saya",
+          capLeft: "Busana pengantin modern"
+        },
+        about: {
+          eyebrow: "Tentang",
+          heading: "Tiga tahun mengerjakan busana custom-made",
+          specTitle: "Catatan atelier",
+          bio: [
+            "Perancang busana dan penjahit custom-made dengan pengalaman lebih dari 3 tahun mengerjakan busana pesanan pelanggan — mulai dari gaun wisuda, busana pengantin lengkap, kebaya modifikasi, hingga busana anak.",
+            "Saat ini menyelesaikan studi Pendidikan Tata Busana di Universitas Negeri Medan (2026), dengan penguasaan pembuatan pola, desain digital (CAD Richpeace, IbisPaint X), dan konstruksi busana custom-made sesuai ukuran tubuh pelanggan.",
+            "Terbiasa bekerja secara mandiri maupun dalam tim, disiplin, dan teliti dalam setiap detail jahitan."
+          ],
+          specs: [
+            { k: "Pengalaman", v: "3+ tahun" },
+            { k: "Berdomisili di", v: "Medan, Indonesia" },
+            { k: "Spesialisasi", v: "Pengantin & custom-made" },
+            { k: "Alat pola", v: "CAD Richpeace" },
+            { k: "Desain digital", v: "IbisPaint X" },
+            { k: "Pendidikan", v: "Pendidikan Tata Busana, UNIMED — 2026" }
+          ]
+        },
+        portfolio: {
+          eyebrow: "Portofolio",
+          heading: "Sembilan karya custom-made",
+          sub: "Setiap busana di bawah ini dipotong, disesuaikan, dan diselesaikan sesuai ukuran tubuh pemakainya — dari konsultasi awal hingga jahitan terakhir.",
+          items: [
+            { title: "Peragaan Busana Mahasiswa — Busana Kasual & Pesta", year: "2025", fabrics: ["Bahan campuran"], technique: "Custom-made", desc: "Dirancang dan dijahit untuk peragaan busana mahasiswa Universitas Negeri Medan, Juni 2025 — busana kasual dan busana pesta, keduanya dibuat dengan teknik jahit custom-made." },
+            { title: "Gaun Wisuda", year: "2022", fabrics: ["Brokat", "Tile"], technique: "Custom-made", desc: "Gaun wisuda yang dibuat untuk acara kelulusan pelanggan, dijahit custom-made sesuai ukuran tubuhnya menggunakan bahan brokat dan tile." },
+            { title: "Busana Pengantin Lengkap", year: "2024", fabrics: ["Payet", "Brokat"], technique: "Custom-made", desc: "Busana pengantin lengkap — kebaya, selendang dironce berhias payet, dan rok sarung tanpa potongan — diselesaikan dengan hiasan payet tangan, sesuai ukuran badan pengantin." },
+            { title: "Kebaya Payet & Rok Sarung Batik", year: "2024", fabrics: ["Brokat", "Batik"], technique: "Custom-made", desc: "Atasan kebaya brokat berhias payet dipadukan dengan rok sarung batik, dijahit sesuai ukuran pemakai." },
+            { title: "Dress Pesta Satin", year: "2024", fabrics: ["Satin"], technique: "Custom-made", desc: "Dress berbahan satin yang dibuat sepenuhnya sesuai ukuran tubuh pemakai, dengan bodice pas badan dan lengan puff berdrape." },
+            { title: "Busana Pengantin Modern", year: "2025", fabrics: ["Satin", "Lace"], technique: "Custom-made", desc: "Proyek mata kuliah pembuatan busana pengantin — gaun mermaid modern terinspirasi busana pengantin Inggris, dibuat dari dress hingga bustier, sepenuhnya custom-made." },
+            { title: "Kebaya Modifikasi dengan Bustier", year: "2026", fabrics: ["Payet", "Lace"], technique: "Custom-made", desc: "Kebaya modifikasi dengan hiasan semi payet, bustier serasi, dan rok sarung tanpa potongan, sesuai ukuran badan pemakai." },
+            { title: "Busana Anak", year: "2024 – 2026", fabrics: ["Satin", "Lace"], technique: "Custom-made", desc: "Busana custom-made untuk pelanggan cilik — dress satin merah dan dress biru berbahan lace dan satin, keduanya sesuai ukuran pemakai." },
+            { title: "Dress Satin & Lace", year: "2025", fabrics: ["Satin", "Lace"], technique: "Custom-made", desc: "Dress berbahan satin dan lace, dijahit custom-made sesuai ukuran pemakai." }
+          ]
+        },
+        experience: {
+          eyebrow: "Pengalaman",
+          heading: "Rekam jejak pekerjaan",
+          items: [
+            {
+              period: "2022 — Sekarang", role: "Perancang Busana Lepas / Penjahit Custom-Made", org: "Mandiri", bullets: [
+                "Membuat busana custom-made sesuai ukuran tubuh pelanggan, termasuk gaun wisuda, busana pengantin lengkap (kebaya, selendang dironce, rok sarung), kebaya modifikasi berhias payet, dress satin/lace, dan busana anak",
+                "Mengerjakan konstruksi busana dengan berbagai bahan: brokat, tile, lace, dan satin",
+                "Menyesuaikan desain dan pola dengan kebutuhan serta ukuran tubuh spesifik setiap pelanggan, dari konsultasi awal hingga hasil akhir"
+              ]
+            },
+            {
+              period: "Feb 2025 — Nov 2025", role: "Peneliti, Program Student Grant 2025", org: "Universitas Negeri Medan", bullets: [
+                "Meneliti efektivitas penggunaan CAD (Richpeace Digital) dalam grading pola busana, pada Program Studi Pendidikan Tata Busana PKK FT UNIMED"
+              ]
+            },
+            {
+              period: "Sep 2025 — Nov 2025", role: "Praktik Mengajar (PLP)", org: "SMK N 8 Medan", bullets: [
+                "Melaksanakan praktik pengenalan lingkungan persekolahan sebagai bagian dari program pendidikan keguruan"
+              ]
+            },
+            {
+              period: "Des 2025 — Feb 2026", role: "Praktik Kerja Lapangan Industri", org: "Modiste", bullets: [
+                "Melaksanakan praktik kerja industri di bidang modiste, mendukung proses produksi busana custom-made"
+              ]
+            }
+          ]
+        },
+        education: {
+          eyebrow: "Pendidikan",
+          heading: "Pelatihan pola &amp; konstruksi busana",
+          items: [
+            {
+              period: "2022 — 2026", degree: "Pendidikan Tata Busana", org: "Universitas Negeri Medan", bullets: [
+                "Kompetensi dalam bidang tata busana, pembuatan pola, desain busana, dan teknik menjahit",
+                "Menggunakan CAD Richpeace untuk pembuatan pola dan IbisPaint X untuk desain busana digital"
+              ]
+            },
+            { period: "2019 — 2021", degree: "Tata Busana", org: "SMK Negeri 1 Lima Puluh", bullets: [] }
+          ]
+        },
+        achievements: {
+          eyebrow: "Pencapaian",
+          heading: "Pameran &amp; peragaan karya",
+          items: [
+            { year: "Juni 2025", text: "Menampilkan rancangan busana kasual dan pesta pada peragaan busana mahasiswa Universitas Negeri Medan." },
+            { year: "2025", text: "Merancang dan menjahit busana pengantin modern terinspirasi busana pengantin Inggris sebagai proyek mata kuliah pembuatan busana pengantin." }
+          ]
+        },
+        skills: {
+          eyebrow: "Kemampuan",
+          heading: "Yang ada di setiap busana",
+          categories: [
+            { name: "Teknis", items: ["Pembuatan Pola", "Desain Busana", "Jahit Custom-Made / Made-to-Measure", "Konstruksi Busana Pengantin Lengkap", "Hiasan Payet & Bordir", "Kebaya Modifikasi", "Busana Anak", "CAD Richpeace", "IbisPaint X"] },
+            { name: "Administratif", items: ["Pengelolaan Dokumen", "Manajemen Waktu", "Koordinasi Operasional"] },
+            { name: "Komunikasi & Kerja Sama", items: ["Komunikasi Profesional", "Kerja Sama Tim", "Penyelesaian Masalah"] },
+            { name: "Personal", items: ["Disiplin", "Teliti", "Jujur", "Adaptif", "Cepat Belajar"] }
+          ]
+        },
+        contact: {
+          heading: "Mari bicarakan busana Anda",
+          blurb: "Gaun wisuda, busana pengantin, kebaya modifikasi, atau busana anak — setiap pesanan dimulai dari konsultasi mengenai acara dan ukuran tubuh.",
+          label: "Kontak",
+          phoneLabel: "Telepon", emailLabel: "Email", locationLabel: "Studio",
+          location: "Jln. Sering, Gang Horas No. 11, Medan Tembung",
+          footNote: "Selalu custom-made, selalu pas di badan."
+        }
+      }
+    };
+
+    const GRAINLINE_SVG = '<svg class="grainline" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 1V13M7 1L4.5 3.5M7 1L9.5 3.5M7 13L4.5 10.5M7 13L9.5 10.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    let currentLang = 'en';
+
+    function setText(el, val) {
+      if (el) el.innerHTML = val;
+    }
+
+    function renderStatic(lang) {
+      const c = CONTENT[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const path = el.getAttribute('data-i18n').split('.');
+        let val = c;
+        for (const p of path) { val = val && val[p]; }
+        if (typeof val === 'string') { setText(el, val); }
+      });
+    }
+
+    function renderAbout(lang) {
+      const c = CONTENT[lang].about;
+      const bio = document.getElementById('about-bio');
+      bio.innerHTML = c.bio.map(p => `<p>${p}</p>`).join('');
+      const specs = document.getElementById('spec-rows');
+      specs.innerHTML = c.specs.map(s => `<div class="spec-row"><span class="k">${s.k}</span><span class="v">${s.v}</span></div>`).join('');
+    }
+
+    function renderPortfolio(lang) {
+      const items = CONTENT[lang].portfolio.items;
+      const grid = document.getElementById('portfolio-grid');
+      grid.innerHTML = items.map((it, idx) => {
+        const imgs = PORTFOLIO_IMAGES['item' + (idx + 1)] || [];
+        const photosClass = imgs.length <= 1 ? 'piece-photos n1' : 'piece-photos';
+        const photosHtml = imgs.map(src => `<img src="${src}" alt="${it.title}" loading="lazy">`).join('');
+        const fabricTags = it.fabrics.map(f => `<span class="tag fabric">${f}</span>`).join('');
+        return `
+    <article class="piece reveal">
+      <div class="${photosClass}">${photosHtml}</div>
+      <div class="piece-body">
+        <div class="piece-top">
+          <span class="piece-num">${String(idx + 1).padStart(2, '0')}</span>
+          <span class="piece-year">${it.year}</span>
+        </div>
+        <h3 class="piece-title">${it.title}</h3>
+        <p class="piece-desc">${it.desc}</p>
+        <div class="tag-row">${fabricTags}<span class="tag">${it.technique}</span></div>
+      </div>
+    </article>`;
+      }).join('');
+      observeReveals();
+    }
+
+    function renderExperience(lang) {
+      const items = CONTENT[lang].experience.items;
+      const tl = document.getElementById('timeline');
+      tl.innerHTML = items.map(it => `
+    <div class="t-item reveal">
+      <div class="t-period">${it.period}</div>
+      <div class="t-role">${it.role}</div>
+      <div class="t-org">${it.org}</div>
+      <ul class="t-bullets">${it.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+    </div>
+  `).join('');
+      observeReveals();
+    }
+
+    function renderEducation(lang) {
+      const items = CONTENT[lang].education.items;
+      const grid = document.getElementById('edu-grid');
+      grid.innerHTML = items.map(it => `
+    <div class="edu-card reveal">
+      <div class="edu-period">${it.period}</div>
+      <div class="edu-degree">${it.degree}</div>
+      <div class="edu-org">${it.org}</div>
+      ${it.bullets.length ? `<ul class="edu-bullets">${it.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+    </div>
+  `).join('');
+      observeReveals();
+    }
+
+    function renderAchievements(lang) {
+      const items = CONTENT[lang].achievements.items;
+      const grid = document.getElementById('ach-grid');
+      grid.innerHTML = items.map(it => `
+    <div class="ach-card reveal">
+      <div class="ach-icon">${GRAINLINE_SVG}</div>
+      <div class="ach-year">${it.year}</div>
+      <p class="ach-text">${it.text}</p>
+    </div>
+  `).join('');
+      observeReveals();
+    }
+
+    function renderSkills(lang) {
+      const cats = CONTENT[lang].skills.categories;
+      const wrap = document.getElementById('skills-cats');
+      wrap.innerHTML = cats.map(cat => `
+    <div class="reveal">
+      <div class="skill-cat-name">${cat.name}</div>
+      <div class="skill-chip-row">${cat.items.map(i => `<span class="skill-chip">${i}</span>`).join('')}</div>
+    </div>
+  `).join('');
+      observeReveals();
+    }
+
+    function renderAll(lang) {
+      currentLang = lang;
+      renderStatic(lang);
+      renderAbout(lang);
+      renderPortfolio(lang);
+      renderExperience(lang);
+      renderEducation(lang);
+      renderAchievements(lang);
+      renderSkills(lang);
+      document.querySelectorAll('.lang-toggle button').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+    }
+
+    let revealObserver;
+    function observeReveals() {
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+      }
+      document.querySelectorAll('.reveal:not(.in)').forEach(el => revealObserver.observe(el));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const heroImg = document.getElementById('hero-img');
+      if (PORTFOLIO_IMAGES.item6 && PORTFOLIO_IMAGES.item6[0]) {
+        heroImg.src = PORTFOLIO_IMAGES.item6[0];
+        heroImg.alt = 'Modern bridal gown';
+      }
+      renderAll('en');
+      observeReveals();
+
+      document.querySelectorAll('.lang-toggle button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-lang');
+          if (lang !== currentLang) renderAll(lang);
+        });
+      });
+    });
+
+  </script>
+</body>
+
+</html>
